@@ -33,4 +33,4 @@ It measures what a visitor actually reads, so collapsed `<details>`, elements wi
 attribute and `<noscript>` do not count. A naive word count reads about three times high.
 
 To see a change rather than measure it, screenshot the page with the scroll-reveal animations
-forced to their finished state: [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) (the owner's copy is `~/.claude/tools/shot/shotpage.mjs`).
+forced to their finished state: [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) (the owner's copy is `D:/NEWProjects/shared/claude-memory/home/tools/shot/shotpage.mjs`).
