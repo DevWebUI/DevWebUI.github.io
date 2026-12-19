@@ -1,15 +1,15 @@
 # DevWebUI
 
-> One daemon for your local dev servers — a GUI for you, MCP for your AI agents. Click to start, stop and restart; watch live status, CPU, memory and logs. Same source of truth, zero drift.
+> One daemon for your local dev servers: a GUI for you, MCP for your AI agents. Click to start, stop and restart; watch live status, CPU, memory and logs. Same source of truth, zero drift.
 
-DevWebUI runs every dev server in a repo from one pane. Drop a `.devwebui` file listing a project's servers, then start, stop and restart them by click, or let an AI agent do the same over MCP — the GUI and the agent drive the exact same daemon, so nothing drifts between them.
+DevWebUI runs every dev server in a repo from one pane. Drop a `.devwebui` file listing a project's servers, then start, stop and restart them by click, or let an AI agent do the same over MCP. The GUI and the agent drive the exact same daemon, so nothing drifts between them.
 
 ## Key facts
-- One-click control: start, stop and restart any dev server, with live status, CPU, memory and logs — no shell required.
+- One-click control: start, stop and restart any dev server, with live status, CPU, memory and logs, no shell required.
 - MCP-native: ships an MCP server with 31 tools so AI agents can drive the same daemon you click.
 - One panel per project: a `.devwebui` file groups every process under one collapsible header, remembered on restart.
 - Port-conflict rescue: detects a taken port, names the process holding it, and frees it in one click.
-- Persistent, de-duplicated error log survives restarts and crashes — agents can read it too.
+- Persistent, de-duplicated error log survives restarts and crashes, and agents can read it too.
 - Local-first: runs entirely on your machine; core functionality needs no account and no cloud.
 - Source-available under the PolyForm Noncommercial License: free for personal and other noncommercial use; commercial use needs a licence from LunarWerx.
 - Runs from source with Bun on every OS (`bun run dev`); Windows also gets a tray app, with macOS/Linux tray support on the roadmap.

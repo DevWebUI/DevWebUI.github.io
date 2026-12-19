@@ -4,11 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>DevWebUI: GUI + MCP control plane for your local dev servers</title>
-  <meta name="description" content="DevWebUI is a free, source-available GUI + MCP control plane for your local dev servers, click to start, stop and restart, with live status, CPU, memory and logs." />
+  <meta name="description" content="DevWebUI is a free, source-available GUI + MCP control plane for local dev servers: start, stop and monitor processes with live status, CPU, memory and logs." />
   <meta name="theme-color" content="#0a0a0b" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="alternate icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="icon.svg" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="LunarWerx" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="alternate" type="text/markdown" href="https://devwebui.lunarwerx.com/index.md" />
 
   <!-- Open Graph / social -->
   <meta property="og:type" content="website" />
@@ -20,8 +24,12 @@
   <meta property="og:image" content="https://devwebui.lunarwerx.com/share-card.png" />
   <meta property="og:image:width" content="2400" />
   <meta property="og:image:height" content="1260" />
+  <meta property="og:image:alt" content="DevWebUI managing local dev servers in one dashboard with live status, port, uptime, CPU and memory." />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DevWebUI: GUI + MCP control plane for your local dev servers" />
+  <meta name="twitter:description" content="Run all your local dev servers from one pane, a GUI to start, stop and restart them with live status, logs and metrics, plus an MCP server so your AI agents can drive the same daemon." />
   <meta name="twitter:image" content="https://devwebui.lunarwerx.com/share-card.png" />
+  <meta name="twitter:image:alt" content="DevWebUI managing local dev servers in one dashboard with live status, port, uptime, CPU and memory." />
 
   <style>
     :root {
@@ -234,6 +242,17 @@
     .faq-item>summary:hover{color:var(--indigo-bright)}
     .faq-item>summary:focus-visible{outline:2px solid var(--indigo-bright);outline-offset:-2px;border-radius:11px}
     .faq-a{padding:0 16px 15px;margin:0;color:var(--muted);line-height:1.6;max-width:72ch}
+    .studio-note{margin:24px 0 0;padding:18px 22px;border:1px solid var(--border);border-left:3px solid var(--indigo-bright);border-radius:var(--radius);background:var(--surface);color:var(--muted);font-size:.96rem;line-height:1.55;max-width:72ch}
+    .studio-note cite{display:block;margin-top:8px;font-style:normal;font-size:.84rem;color:var(--faint)}
+    .cmp-wrap{margin-top:24px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow-x:auto}
+    .cmp-table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:620px;text-align:left}
+    .cmp-table th,.cmp-table td{padding:13px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+    .cmp-table thead th{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);background:rgba(255,255,255,0.02)}
+    .cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:0}
+    .cmp-table tbody th{font-weight:620;color:var(--text)}
+    .cmp-table tbody td{color:var(--muted)}
+    .cmp-table tbody tr:first-child{background:rgba(99,102,241,0.06)}
+    .cmp-table tbody tr:first-child th{color:var(--indigo-bright)}
 </style>
 <style>
 /* Back to the parent studio: a bare arrow at the top left of the page.
@@ -312,19 +331,27 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
       "@graph": [
         {
           "@type": "SoftwareApplication",
-          "sameAs": ["https://github.com/LunarWerxs/devwebui", "https://github.com/DevWebUI"],
+          "sameAs": [
+            "https://github.com/LunarWerxs/devwebui",
+            "https://github.com/DevWebUI",
+            "https://github.com/LunarWerxs",
+            "https://lunarwerx.com/"
+          ],
           "@id": "https://devwebui.lunarwerx.com/#app",
           "name": "DevWebUI",
           "description": "One daemon for your local dev servers: a GUI for you, MCP for your AI agents. Click to start, stop and restart; watch live status, CPU, memory and logs. Same source of truth, zero drift.",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "Windows, macOS, Linux",
           "softwareVersion": "1.2.0",
+          "dateModified": "2026-12-19",
           "url": "https://devwebui.lunarwerx.com/",
+          "softwareHelp": "https://github.com/LunarWerxs/devwebui",
           "image": "https://devwebui.lunarwerx.com/share-card.png",
           "offers": {
             "@type": "Offer",
             "price": "0",
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
           },
           "featureList": [
             "One-click control: start, stop and restart any dev server with live status, CPU, memory and logs, no shell required",
@@ -350,6 +377,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
           "@type": "WebSite",
           "@id": "https://devwebui.lunarwerx.com/#site",
           "name": "DevWebUI",
+          "dateModified": "2026-12-19",
           "url": "https://devwebui.lunarwerx.com/",
           "publisher": { "@id": "https://lunarwerx.com/#org" }
         },
@@ -539,6 +567,9 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
         <p>31 tools drive the exact same daemon. Humans and AI share one state, zero drift, nothing to sync.</p>
       </div>
     </div>
+    <article aria-label="LunarWerx studio note">
+      <blockquote class="studio-note">"We built DevWebUI so humans and AI coding agents control the exact same local daemon: you click in one pane, your agent calls 31 MCP tools, and neither drifts out of sync."<cite>- Michael Griswold, LunarWerx</cite></blockquote>
+    </article>
   </section>
 
   <section class="wrap">
@@ -575,6 +606,49 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
         <h3>vs. exo</h3>
         <p>exo is a Procfile- and Compose-compatible dev process manager. DevWebUI groups servers per repo and ships the same controls over MCP.</p>
       </div>
+    </div>
+    <div class="cmp-wrap" tabindex="0" role="region" aria-label="DevWebUI feature comparison table">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th scope="col">Tool</th>
+            <th scope="col">Local GUI</th>
+            <th scope="col">MCP server</th>
+            <th scope="col">Port-conflict rescue</th>
+            <th scope="col">Pricing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">DevWebUI</th>
+            <td>Bundled web pane + Windows tray</td>
+            <td>31 MCP tools (same daemon)</td>
+            <td>Detect and free in one click</td>
+            <td>Free personal (PolyForm Noncommercial); commercial quote</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="https://pm2.io/pricing" target="_blank" rel="noopener">PM2 / PM2 Plus</a></th>
+            <td>Paid web dashboard (PM2 Plus)</td>
+            <td>No</td>
+            <td>No</td>
+            <td>Free CLI; PM2 Plus from ~$39/mo</td>
+          </tr>
+          <tr>
+            <th scope="row">hotel</th>
+            <td>Browser UI (<code>.localhost</code>)</td>
+            <td>No</td>
+            <td>No</td>
+            <td>Free (no recent releases)</td>
+          </tr>
+          <tr>
+            <th scope="row">exo</th>
+            <td>Browser UI (Procfile / Compose)</td>
+            <td>No</td>
+            <td>No</td>
+            <td>Free (no recent releases)</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -645,8 +719,8 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
         <a href="/contact.html">Contact</a>
       </div>
       <div class="foot-legal">
-        PolyForm Noncommercial · v0.8.7 · Sponsored by <a href="https://lunarwerx.com/" target="_blank" rel="noopener">LunarWerx Studios</a><br />
-        Last updated: 2026-08-23
+        PolyForm Noncommercial · v1.2.0 · Sponsored by <a href="https://lunarwerx.com/" target="_blank" rel="noopener">LunarWerx Studios</a><br />
+        Last updated: <time datetime="2026-12-19">2026-12-19</time>
       </div>
     </div>
     <nav class="foot-fleet" aria-label="Other LunarWerx products">
