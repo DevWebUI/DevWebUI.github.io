@@ -86,9 +86,10 @@ error log, threshold alerts and the browser tabs of your dev apps. Full list: ht
 
 Free for personal and other noncommercial use under the PolyForm Noncommercial License 1.0.0:
 no account, no subscription, no usage limits, no paywalled features. Commercial use needs a
-licence from LunarWerx, quoted on request at https://github.com/LunarWerxs/DevWebUI/issues/new?template=licence_quote.yml. Two optional extras, both free: settings sync
-(off by default; requires signing in with a LunarWerx Connections account) and an anonymous
-install ping for update checks (on until you set `DEVWEBUI_NO_PING=1`). See
+licence from LunarWerx, quoted on request at https://github.com/LunarWerxs/DevWebUI/issues/new?template=licence_quote.yml. Two optional extras, both
+free: settings sync (off until you turn it on; requires signing in with a LunarWerx Connections
+account) and an anonymous install ping for update checks and daily feature counts (on; disable
+with `DEVWEBUI_NO_PING=1`). See
 /pricing.md for the machine-readable breakdown.
 
 ## Stack
@@ -100,7 +101,7 @@ shadcn-vue on Reka UI, Tailwind v4 (zinc + indigo, light/dark).
 
 Q: Does DevWebUI need an account or the cloud?
 A: No. Two optional extras touch the network: settings sync (off by default) and an
-anonymous install ping for update checks (`DEVWEBUI_NO_PING=1` to disable).
+anonymous install ping for update checks and daily feature counts (on; `DEVWEBUI_NO_PING=1` to disable).
 
 Q: What is a `.devwebui` file?
 A: A small per-repo file listing dev servers to run; DevWebUI groups them under one panel and

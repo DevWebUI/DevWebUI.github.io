@@ -44,7 +44,7 @@ entirely on your own machine.
 | Anonymous install ping (update-check counter) | $0 | No | On (silently fails if offline; disable with `DEVWEBUI_NO_PING=1`) |
 
 Neither extra unlocks a feature the free product lacks; sync just carries your prefs between
-machines, and the ping is only a coarse install counter used for update checks.
+machines, and the ping is only a coarse install counter used for update checks and daily feature counts.
 
 ## Costs you bear yourself (bring-your-own)
 
