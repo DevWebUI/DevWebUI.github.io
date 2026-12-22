@@ -454,6 +454,7 @@
     })));
   }
   src.addEventListener('input', preview);
+  preview(); // the file as it arrives is addable without typing first
   load.hidden = false;
   load.addEventListener('click', function () {
     if (!good) return;
@@ -511,36 +512,7 @@
   if (!CALM) setInterval(function () { if (seen && !document.hidden) tick(); }, 1000);
   else pane.addEventListener('click', function () { setTimeout(function () { tick(true); }, 30); });
 
-  /* ---------- smaller scenes further down ---------- */
-  if ('IntersectionObserver' in window) {
-    var vis = new IntersectionObserver(function (l) { l.forEach(function (e) { e.target.classList.toggle('play', e.isIntersecting); }); }, { threshold: 0.3 });
-    document.querySelectorAll('[data-play]').forEach(function (n) { vis.observe(n); });
-  }
-  var tp = $('tryPort'), tb = tp.querySelector('button'), step = 0;
-  tb.hidden = false;
-  tb.addEventListener('click', function () {
-    step = (step + 1) % 3;
-    tp.classList.toggle('ok', step === 2);
-    tp.querySelector('span').textContent = ['Port 4321 already in use', 'Held by node (PID 18244)', 'Port 4321 is free'][step];
-    tb.textContent = ['Free it', 'Kill anyway', 'Again'][step];
-  });
-
-  var hub = $('hub'), man = $('human'), bot = $('robot'), up = true;
-  function flip(side) {
-    up = !up;
-    var st = hub.querySelector('.st');
-    st.textContent = up ? 'Running' : 'Stopped';
-    st.className = 'st ' + (up ? 'running' : 'stopped');
-    man.textContent = (up ? 'Stop' : 'Start') + ' Vite dev';
-    bot.textContent = up ? 'stop_process' : 'start_process';
-    hub.querySelector('small').textContent = (side === 'l' ? 'you clicked' : 'the agent called') + ', both see it';
-    hub.classList.toggle('l', side === 'l');
-    hub.classList.toggle('rr', side === 'r');
-  }
-  man.hidden = bot.hidden = false;
-  man.addEventListener('click', function () { flip('l'); });
-  bot.addEventListener('click', function () { flip('r'); });
-
+  /* ---------- the copy buttons at the end ---------- */
   document.querySelectorAll('[data-copy]').forEach(function (b) {
     b.setAttribute('aria-label', 'Copy ' + b.dataset.copy);
     b.addEventListener('click', function () {

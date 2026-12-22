@@ -7,8 +7,8 @@
 Home: https://devwebui.lunarwerx.com/
 Source: https://github.com/LunarWerxs/devwebui
 License: PolyForm Noncommercial 1.0.0 (free for noncommercial use; commercial licence on request)
-Current version: 0.8.7
-Last updated: 2026-08-23
+Current version: 1.2.0
+Last updated: 2026-12-22
 
 ## What it is
 
@@ -34,8 +34,8 @@ start/stop/restart the same processes and read the same logs, instead of shellin
   header, remembered on restart.
 - Runtime-aware launches: automatic mode follows each project's lockfile; compatible
   Bun/Node commands launch without a permanent shell wrapper.
-- Port-conflict rescue: detects a taken port, names the process holding it, and frees it in
-  one click.
+- Port-conflict rescue: detects a taken port, names the process holding it and frees it; by
+  default it also clears a server's port before starting it (can be turned off in Settings).
 - Persistent, de-duplicated error log: stderr / crashes / error-looking stdout survive
   restarts, with repeats collapsed into one entry and a count.
 - Desktop shortcuts (Windows): send any server, or a whole repo, to the Desktop; double-click
@@ -86,9 +86,9 @@ error log, threshold alerts and the browser tabs of your dev apps. Full list: ht
 
 Free for personal and other noncommercial use under the PolyForm Noncommercial License 1.0.0:
 no account, no subscription, no usage limits, no paywalled features. Commercial use needs a
-licence from LunarWerx, quoted on request at https://github.com/LunarWerxs/DevWebUI/issues/new?template=licence_quote.yml. Two optional extras, both off by default and
-both free: settings sync (requires signing in with a LunarWerx Connections account) and an
-anonymous install ping for update checks (disable with `DEVWEBUI_NO_PING=1`). See
+licence from LunarWerx, quoted on request at https://github.com/LunarWerxs/DevWebUI/issues/new?template=licence_quote.yml. Two optional extras, both free: settings sync
+(off by default; requires signing in with a LunarWerx Connections account) and an anonymous
+install ping for update checks (on until you set `DEVWEBUI_NO_PING=1`). See
 /pricing.md for the machine-readable breakdown.
 
 ## Stack
@@ -107,7 +107,8 @@ A: A small per-repo file listing dev servers to run; DevWebUI groups them under 
 can write edits back to the file.
 
 Q: Does DevWebUI handle port conflicts?
-A: Yes, detects a clash, names the process holding it, frees it in one click.
+A: Yes, detects a clash, names the process holding it, frees it; by default
+starting a server also clears its port (can be turned off in Settings).
 
 Q: How is DevWebUI different from PM2, hotel, or exo?
 A: All three are process managers for local dev servers. PM2's own web dashboard, PM2 Plus,

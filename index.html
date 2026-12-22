@@ -74,8 +74,8 @@
     h1 code, h2 code { font: inherit; }
     h2 { font-size: clamp(1.75rem, 3.5vw, 2.75rem); line-height: 1.12; text-wrap: balance; }
     h3 { font-size: 1.1rem; font-weight: 650; line-height: 1.35; letter-spacing: -.012em; }
-    .wrap { width: 100%; max-width: 1376px; margin-inline: auto; padding-inline: 48px; }
-    main > section { padding-block: 88px; border-top: 1px solid var(--line); }
+    .wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: 48px; }
+    main > section { padding-block: 80px; border-top: 1px solid var(--line); }
     .lead { margin-top: 14px; color: var(--muted); font-size: 1.06rem; }
     .muted { color: var(--muted); }
 
@@ -208,13 +208,28 @@
     .call:hover { background: var(--tint); border-color: var(--indigo-ink); }
     .said { grid-column: 1 / -1; min-height: 1.5em; color: var(--indigo-ink); font: 400 14px/1.5 var(--mono); }
 
+    /* Every section: a heading, at most one line, one picture */
+    .lead-s { margin-top: 8px; color: var(--muted); }
+
+    /* The real app: one picture, main pane with the logs beside it and the port warning over the corner */
+    .shot { margin: 0; min-width: 0; }
+    .shot img { display: block; width: 100%; height: auto; }
+    /* Both windows are shown near their own size, so their type matches; the stage takes the spare width */
+    .app { display: grid; grid-template-columns: minmax(0, 728px) minmax(0, 430px); justify-content: center; gap: 16px; margin-top: 28px; padding: 18px; position: relative; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+    .app .main, .app .logs { border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; background: #0a0a0b; }
+    .app .logs { position: relative; }
+    .app .logs img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: left top; }
+    .app .warn { position: absolute; right: max(10px, calc(50% - 632px)); bottom: 10px; width: 385px; max-width: calc(100% - 20px); border: 1px solid #494952; border-radius: 10px; overflow: hidden; box-shadow: 0 16px 36px rgba(0, 0, 0, .6); background: #0a0a0b; }
+    .cap { margin-top: 12px; color: var(--muted); font-size: 15px; }
+
     /* How it works: the file on the left becomes rows on the right */
-    .how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; margin-top: 40px; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; }
+    .how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 28px; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; }
     .how > div { display: flex; flex-direction: column; min-width: 0; }
     .how > div + div { border-left: 1px solid var(--line-2); background: var(--panel); }
-    .how-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 8px 18px; border-bottom: 1px solid var(--line); font-weight: 600; }
+    .how-h { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; min-height: 56px; margin: 0; padding: 10px 18px; border-bottom: 1px solid var(--line); }
+    .how-h b { display: inline-block; min-width: 1.6em; font: 700 1.3rem var(--mono); color: var(--indigo-ink); }
     .how-h span { color: var(--muted); font-weight: 400; font-size: .93rem; }
-    #src { flex: 1; width: 100%; min-height: 292px; padding: 18px; border: 0; background: none; font: 400 15px/1.65 var(--mono); resize: none; tab-size: 2; white-space: pre; overflow: auto; }
+    #src { flex: 1; width: 100%; min-height: 250px; padding: 18px; border: 0; background: none; font: 400 15px/1.65 var(--mono); resize: none; tab-size: 2; white-space: pre; overflow: auto; }
     #src:focus-visible { outline-offset: -2px; }
     .made { flex: 1; padding: 18px; }
     .made b { display: block; margin-bottom: 8px; font-size: 1.1rem; }
@@ -224,69 +239,19 @@
     .how .btn { margin: 0 18px 18px; align-self: flex-start; }
     .how .btn:disabled { background: var(--raise); color: var(--muted); cursor: default; border: 0; }
     button.btn { border: 0; }
-    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 40px; margin-top: 32px; counter-reset: s; }
-    .steps li { counter-increment: s; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; }
-    .steps li::before { content: counter(s); grid-row: span 2; font: 700 2.4rem/1 var(--mono); color: var(--indigo-ink); }
-    .steps p { color: var(--muted); }
 
-    /* Features: three that show themselves, three that need only a line */
-    .feat { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin-top: 40px; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; }
-    .f { padding: 26px; border-bottom: 1px solid var(--line); min-width: 0; }
-    .f p { margin-top: 4px; color: var(--muted); max-width: 52ch; }
-    .f-err { grid-column: span 8; border-right: 1px solid var(--line); }
-    .f-tray { grid-column: span 4; }
-    .f-port { grid-column: span 5; border-right: 1px solid var(--line); border-bottom: 0; }
-    .f-rest { grid-column: span 7; border-bottom: 0; display: grid; align-content: space-between; gap: 18px; }
-    .f-rest div + div { padding-top: 18px; border-top: 1px solid var(--line); }
-    .f-err { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 24px; align-items: center; }
-    .one { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--panel); color: var(--muted); font-size: 14px; }
-    .one div { display: flex; align-items: center; gap: 8px; }
-    .one b { color: var(--ink); }
-    .one .x { margin-left: auto; padding: 2px 9px; border-radius: 6px; background: var(--raise); color: var(--ink); font: 700 1.25rem var(--mono); }
-    .one code { color: var(--red); font-size: 13px; overflow-wrap: anywhere; }
-
-    /* Real captures of the app */
-    #screens h2 + .lead-s { margin-top: 8px; color: var(--muted); }
-    .shot { margin: 28px 0 0; min-width: 0; }
-    .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line-2); border-radius: 12px; }
-    .shot figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; }
-    .shot figcaption b { color: var(--ink); }
-    .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 0 24px; align-items: start; }
-    .shots .shot:first-child { grid-row: span 2; }
-    .stage-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
-    .ecard .fix { margin-top: 10px; min-height: 40px; padding: 0 18px; border: 0; border-radius: 8px; background: #4f46e5; color: #fff; font-weight: 600; }
-    .ecard .ok { margin-top: 10px; color: var(--green); font-size: 14px; font-weight: 600; }
-    .ecard.done pre { color: var(--muted); }
-    .tray { width: 214px; margin-top: 22px; padding: 6px; border: 1px solid var(--line-2); border-radius: 9px; background: var(--raise); font-size: .97rem; }
-    .tray li { padding: 5px 12px; border-radius: 5px; }
-    .tray li:last-child { margin-top: 5px; padding-top: 8px; border-top: 1px solid var(--line-2); border-radius: 0; }
-    .try-port { margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: 9px; min-height: 62px; color: var(--amber); font-weight: 550; }
-    .try-port.ok { color: var(--green); }
-    .try-port button { flex: none; min-height: 38px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 8px; background: none; color: var(--ink); font-weight: 600; }
-    .try-port button:hover { background: var(--raise); }
-
-    /* Humans and agents, one server between them */
-    .both { display: grid; grid-template-columns: minmax(0, 1fr) 300px minmax(0, 1fr); gap: 0; margin-top: 40px; align-items: center; }
-    .side p { margin-top: 4px; color: var(--muted); max-width: 38ch; }
-    .side button { margin-top: 16px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line-2); border-radius: 9px; background: var(--panel); font-weight: 600; }
-    .side button:hover { border-color: var(--indigo-ink); background: var(--tint); }
-    .side.r { padding-left: 48px; } .side.r button { font-family: var(--mono); font-weight: 400; }
-    .hub { position: relative; padding: 24px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--panel); text-align: center; }
-    .hub::before, .hub::after { content: ""; position: absolute; top: 50%; width: 48px; height: 2px; background: var(--line-2); }
-    .hub::before { right: 100%; } .hub::after { left: 100%; width: 34px; }
-    .hub.l::before, .hub.rr::after { background: var(--indigo-ink); }
-    .hub b { display: block; font: 700 1.5rem/1.3 var(--mono); letter-spacing: -.05em; }
-    .hub .st { display: inline-block; margin-top: 8px; font-size: 15px; padding: 4px 14px; }
-    .hub small { display: block; margin-top: 10px; color: var(--muted); font-size: .92rem; min-height: 1.6em; }
-    .local { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 64px; margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
-    .local strong { font-weight: 650; color: var(--ink); }
-    .local p, .local div { color: var(--muted); }
-    .local b { color: var(--ink); font-weight: 600; }
-    .studio-note { margin: 32px 0 0; max-width: 78ch; color: var(--muted); }
-    .studio-note cite { display: block; margin-top: 6px; font-style: normal; font-size: .95rem; }
+    /* One error list, seen twice: by you and by your agent */
+    .same { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 24px; margin-top: 28px; align-items: stretch; }
+    .same figure { display: flex; flex-direction: column; min-width: 0; margin: 0; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; background: var(--panel); }
+    .same figcaption { padding: 12px 18px; border-bottom: 1px solid var(--line); font-weight: 600; }
+    .same .crop { display: block; width: 100%; height: auto; aspect-ratio: 839 / 470; object-fit: cover; object-position: top; background: #0a0a0b; }
+    .same pre { flex: 1; margin: 0; padding: 18px; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 14px/1.7 var(--mono); }
+    .same pre i { font-style: normal; color: var(--indigo-ink); }
+    .same .count43 { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+    .same .count43 b { font: 700 2.6rem/1 var(--mono); color: var(--ink); letter-spacing: -.06em; }
 
     /* Compare */
-    .cmp-wrap { margin-top: 36px; overflow-x: auto; border: 1px solid var(--line-2); border-radius: 12px; }
+    .cmp-wrap { margin-top: 28px; overflow-x: auto; border: 1px solid var(--line-2); border-radius: 12px; }
     .cmp-table { width: 100%; min-width: 780px; border-collapse: collapse; text-align: left; font-size: .97rem; line-height: 1.45; }
     .cmp-table th, .cmp-table td { padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
     .cmp-table tr:last-child > * { border-bottom: 0; }
@@ -295,8 +260,10 @@
     .cmp-table tbody td { color: var(--muted); }
     .cmp-table tbody tr:first-child { background: var(--tint); }
     .cmp-table tbody tr:first-child td { color: var(--ink); }
-    .vs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; margin-top: 32px; }
-    .vs p { margin-top: 4px; color: var(--muted); }
+    .local { margin-top: 32px; color: var(--muted); font-size: .95rem; }
+    .local p + p { margin-top: 6px; }
+    .studio-note { margin: 20px 0 0; max-width: 90ch; color: var(--muted); font-size: .95rem; }
+    .studio-note cite { display: block; margin-top: 4px; font-style: normal; }
 
     /* FAQ */
     .faq-list { columns: 2; column-gap: 48px; margin-top: 32px; }
@@ -335,7 +302,6 @@
       h1 { font-size: clamp(2.5rem, 7.4vw, 4.6rem); max-width: 14em; }
       .lede { max-width: 60ch; }
       .cta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
-      .both { grid-template-columns: minmax(0, 1fr) 260px minmax(0, 1fr); }
     }
     @media (max-width: 1500px) and (min-width: 1241px) {
       .hero { grid-template-columns: 388px minmax(0, 1fr); gap: 36px; }
@@ -346,20 +312,17 @@
     @media (max-width: 900px) {
       .wrap, .hero { padding-inline: 20px; }
       .top .nav-inner { padding-left: 46px; }
-      main > section { padding-block: 60px; }
+      main > section { padding-block: 56px; }
       .pane { height: 690px; }
       .p-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 236px; }
       .drawer { border-left: 0; border-top: 1px solid var(--line-2); }
       .d-f { display: none; }
-      .steps, .local, .vs, .foot-cta, .shots, .f-err { grid-template-columns: minmax(0, 1fr); }
-      .shots { grid-template-rows: none; }
-      .shots .shot:first-child { grid-row: auto; }
-      .f-err, .f-tray, .f-port, .f-rest { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--line); }
-      .f-rest { border-bottom: 0; }
-      .both { grid-template-columns: minmax(0, 1fr); gap: 34px; }
-      .hub::before, .hub::after { left: 50%; right: auto; width: 2px; height: 26px; top: auto; }
-      .hub::before { bottom: calc(100% + 4px); } .hub::after { top: calc(100% + 4px); width: 2px; }
-      .side.r { padding-left: 0; }
+      .foot-cta, .same { grid-template-columns: minmax(0, 1fr); }
+      .app { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 10px; }
+      .app .main img { height: 390px; object-fit: cover; object-position: left top; }
+      .app .logs { height: 320px; }
+      .app .warn { position: static; width: auto; max-width: none; box-shadow: none; }
+      .app .warn img { max-width: 385px; }
       .faq-list { columns: 1; }
     }
     @media (max-width: 640px) {
@@ -386,7 +349,7 @@
       .how { grid-template-columns: minmax(0, 1fr); }
       .how > div + div { border-left: 0; border-top: 1px solid var(--line-2); }
       #src { font-size: 16px; min-height: 270px; padding: 14px; }
-      .f { padding: 20px 16px; }
+      .same pre { font-size: 12.5px; padding: 14px; }
       .foot-inner { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 360px) {
@@ -494,7 +457,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "Windows, macOS, Linux",
           "softwareVersion": "1.2.0",
-          "dateModified": "2026-12-19",
+          "dateModified": "2026-12-22",
           "url": "https://devwebui.lunarwerx.com/",
           "softwareHelp": "https://github.com/LunarWerxs/devwebui",
           "image": "https://devwebui.lunarwerx.com/share-card.png",
@@ -508,7 +471,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
             "One-click control: start, stop and restart any dev server with live status, CPU, memory and logs, no shell required",
             "MCP-native: 43 tools let AI agents drive the same daemon you click",
             "One panel per project: drop a .devwebui file and every process groups under one panel, remembered on restart",
-            "Port conflicts, solved: detects clashes, names the process holding the port, and frees it in one click",
+            "Port conflicts, solved: names the process holding a port and frees it from the pane, and by default clears a server's port before starting it",
             "Errors, deduped: a persisted, de-duplicated error log survives restarts and crashes, and agents can read it too",
             "Runs in your tray: a Windows tray app boots the daemon hidden, no console window"
           ],
@@ -528,7 +491,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
           "@type": "WebSite",
           "@id": "https://devwebui.lunarwerx.com/#site",
           "name": "DevWebUI",
-          "dateModified": "2026-12-19",
+          "dateModified": "2026-12-22",
           "url": "https://devwebui.lunarwerx.com/",
           "publisher": { "@id": "https://lunarwerx.com/#org" }
         },
@@ -581,7 +544,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
               "name": "Does DevWebUI handle port conflicts?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. DevWebUI detects clashes on a port, names the process holding it, and frees it in one click, no shell required. This sits alongside DevWebUI's live status, CPU, memory and log view for every process it manages, so a blocked dev server is easy to spot without hunting for the culprit at a terminal."
+                "text": "Yes. DevWebUI detects clashes on a port, names the process holding it, and frees it from the pane, no shell required, asking before it ends a program it did not start. By default, starting a server also ends whatever already listens on its declared port; you can turn that off in Settings. This sits alongside DevWebUI's live status, CPU, memory and log view for every process it manages, so a blocked dev server is easy to spot without hunting for the culprit at a terminal."
               }
             },
             {
@@ -605,7 +568,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
               "name": "How is DevWebUI different from PM2, hotel, or exo?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "All three are process managers for local dev servers. PM2's own web dashboard, PM2 Plus, is a paid add-on starting around $39/month over its free CLI. hotel and exo are free, browser-based process managers. DevWebUI is free end-to-end and adds an MCP server with 43 tools, so AI agents can drive the same daemon you click."
+                "text": "All three are process managers for local dev servers. PM2's own web dashboard, PM2 Plus, is a paid add-on starting around $39/month over its free CLI. hotel and exo are free, browser-based process managers. DevWebUI is free for noncommercial use and adds an MCP server with 43 tools, so AI agents can drive the same daemon you click."
               }
             }
           ]
@@ -660,26 +623,21 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
     <div class="wrap">
     <h2>The real app</h2>
     <p class="lead-s">DevWebUI itself, running a made-up storefront and docs site.</p>
-    <figure class="shot"><img src="shot-main.webp" width="1500" height="1067" alt="DevWebUI's main pane with two projects and five processes, all running, with port, uptime, CPU and memory" decoding="async"><figcaption><b>Main pane.</b> Every project and server, green at a glance.</figcaption></figure>
-    <div class="shots">
-      <figure class="shot"><img src="shot-log.webp" width="839" height="1150" alt="The log drawer for Vite dev showing its ready line and hot reload updates" loading="lazy" decoding="async"><figcaption><b>Logs.</b> One server's output, with a line filter and older history.</figcaption></figure>
-      <figure class="shot"><img src="shot-conflict.webp" width="770" height="310" alt="A warning that port 4321 is held by node, naming its process id and command, with a Kill anyway button" loading="lazy" decoding="async"><figcaption><b>Port conflict.</b> It names what holds the port and asks before ending it.</figcaption></figure>
-      <figure class="shot"><img src="shot-errors.webp" width="839" height="640" alt="The notifications drawer with one error from the worker, counted many times" loading="lazy" decoding="async"><figcaption><b>Errors.</b> A repeating error is one entry with a count.</figcaption></figure>
+    <div class="app">
+      <figure class="shot main"><img src="shot-main.webp" width="1500" height="1067" alt="DevWebUI's main pane with two projects and five processes, all running, with port, uptime, CPU and memory" decoding="async"></figure>
+      <figure class="shot logs"><img src="shot-log.webp" width="839" height="1150" alt="The log drawer for Vite dev showing its ready line and hot reload updates" loading="lazy" decoding="async"></figure>
+      <figure class="shot warn"><img src="shot-conflict.webp" width="770" height="310" alt="A warning that port 4321 is held by node, naming its process id and command, with a Kill anyway button" loading="lazy" decoding="async"></figure>
     </div>
+    <p class="cap">Every server with its logs beside it. <b>Free it</b> asks before ending a program DevWebUI did not start. Starting a server clears its port first, unless you switch that off.</p>
     </div>
   </section>
 
   <section id="how">
     <div class="wrap">
     <h2>Three steps to a calmer terminal</h2>
-    <ol class="steps">
-      <li><h3>Drop a <code>.devwebui</code></h3><p>List your repo's dev servers in one small file.</p></li>
-      <li><h3>Open the pane</h3><p>Every process, grouped by project, with live status.</p></li>
-      <li><h3>Click, or let agents drive</h3><p>Start, stop, restart. Your AI does the same over MCP.</p></li>
-    </ol>
     <div class="how">
       <div>
-        <div class="how-h"><code>blog.devwebui</code><span>Edit me</span></div>
+        <h3 class="how-h"><span><b>1</b> Drop a <code>blog.devwebui</code> in your repo</span><span>Edit me</span></h3>
         <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Sample .devwebui file, editable">{
   "name": "Blog",
   "processes": [
@@ -691,73 +649,42 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
 }</textarea>
       </div>
       <div>
-        <div class="how-h">What the pane makes of it<span id="srcState" role="status"></span></div>
+        <h3 class="how-h"><span><b>2</b> Add it, and the pane makes this</span><span id="srcState" role="status"></span></h3>
         <div class="made" id="made"><b>Blog</b><ul><li style="--c:#818cf8"><i></i><span>Astro dev</span><span>4322</span><code>astro dev</code></li><li style="--c:#2fec78"><i></i><span>CMS</span><span>3333</span><code>bun run cms</code></li></ul></div>
         <button class="btn btn-primary" id="load" type="button" hidden>Add it to the pane above</button>
       </div>
     </div>
+    <p class="cap">Then click, or let your agent drive: start, stop and restart, from the pane or over MCP.</p>
     </div>
   </section>
 
   <section id="features">
     <div class="wrap">
-    <h2>Your fleet of dev servers, one control plane</h2>
-    <div class="feat">
-      <div class="f f-err">
-        <div><h3>Errors, deduped</h3>
-        <p>A persisted, de-duplicated error log survives restarts and crashes, and agents can read it too.</p></div>
-        <div class="one" aria-label="Example: one error entry counted 150 times">
-          <div><b>Worker</b><span>Stderr</span><span class="x">×150</span></div>
-          <code>Error: connect ECONNREFUSED 127.0.0.1:6379</code>
-          <span>150 lines in the terminal, one entry here.</span>
-        </div>
-      </div>
-      <div class="f f-tray">
-        <h3>Runs in your tray</h3>
-        <p>A Windows tray app boots the daemon hidden, no console window.</p>
-        <ul class="tray" aria-label="Tray menu"><li>Open</li><li>Rebuild &amp; Restart</li><li>Restart</li><li>Stop all processes</li><li>Quit</li></ul>
-      </div>
-      <div class="f f-port">
-        <h3>Port conflicts, solved</h3>
-        <p>Detects clashes, names the process holding the port, and frees it in one click.</p>
-        <div class="try-port" id="tryPort"><span role="status">Port 4321 already in use</span><button type="button" hidden>Free it</button></div>
-      </div>
-      <div class="f f-rest">
-        <div><h3>One-click control</h3><p>Start, stop, restart any dev server. Live status, CPU, memory and logs, no shell required.</p></div>
-        <div><h3>MCP-native</h3><p>43 tools let AI agents drive the same daemon you click.</p></div>
-        <div><h3>One panel per project</h3><p>Every process groups under one panel, remembered on restart.</p></div>
-      </div>
+    <h2>One error list, for you and your agent</h2>
+    <p class="lead-s">A repeating error is one entry with a count, kept across restarts and crashes.</p>
+    <div class="same">
+      <figure>
+        <figcaption>You read it in the pane</figcaption>
+        <img class="crop" src="shot-errors.webp" width="839" height="640" alt="The notifications drawer with one error from the worker, counted many times" loading="lazy" decoding="async">
+      </figure>
+      <figure>
+        <figcaption>Your agent calls <code>list_errors</code></figcaption>
+<pre tabindex="0" aria-label="Sample list_errors result, shortened">[{
+  <i>"processName"</i>: "Worker",
+  <i>"projectName"</i>: "Storefront",
+  <i>"source"</i>: "stderr",
+  <i>"sample"</i>: "Error: connect ECONNREFUSED 127.0.0.1:6379",
+  <i>"count"</i>: 11
+}]</pre>
+        <div class="count43"><b>43</b><span>MCP tools on the same daemon you click: projects, processes, logs, errors, alerts and your dev app's browser tabs.</span></div>
+      </figure>
     </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-    <h2>Built for humans and agents</h2>
-    <div class="both">
-      <div class="side">
-        <h3>You get a GUI</h3>
-        <p>Watch status, CPU, memory and logs in one pane, no terminal juggling.</p>
-        <button type="button" id="human" hidden>Stop Vite dev</button>
-      </div>
-      <div class="hub" id="hub"><b>Vite dev</b><span class="st running">Running</span><small role="status">one daemon, one state</small></div>
-      <div class="side r">
-        <h3>Your agents get MCP</h3>
-        <p>Humans and AI share one state, zero drift, nothing to sync.</p>
-        <button type="button" id="robot" hidden>stop_process</button>
-      </div>
-    </div>
-    <div class="local">
-      <p><strong>Runs entirely on your machine.</strong> No accounts, no cloud, just a daemon on localhost. Free for personal use.</p>
-      <div>Built with <b>Bun</b> + Hono, <b>Vue 3</b> + Vite, shadcn-vue, Tailwind v4 and a <b>zero-dependency</b> MCP engine.</div>
-    </div>
-    <figure class="studio-note" aria-label="LunarWerx studio note"><blockquote style="margin:0">"We built DevWebUI so humans and AI coding agents control the exact same local daemon: you click in one pane, your agent calls 43 MCP tools, and neither drifts out of sync."<cite>- Michael Griswold, LunarWerx</cite></blockquote></figure>
     </div>
   </section>
 
   <section id="compare">
     <div class="wrap">
-    <h2>DevWebUI next to the other options</h2>
+    <h2>How it compares</h2>
     <div class="cmp-wrap" tabindex="0" role="region" aria-label="DevWebUI feature comparison table">
       <table class="cmp-table">
         <thead>
@@ -774,37 +701,32 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
             <th scope="row">DevWebUI</th>
             <td>Bundled web pane + Windows tray</td>
             <td>43 MCP tools (same daemon)</td>
-            <td>Detect and free in one click</td>
+            <td>Names the holder and frees it; clears the port on start (can be off)</td>
             <td>Free personal (PolyForm Noncommercial); commercial quote</td>
           </tr>
           <tr>
             <th scope="row"><a href="https://pm2.io/pricing" target="_blank" rel="noopener">PM2 / PM2 Plus</a></th>
-            <td>Paid web dashboard (PM2 Plus)</td>
-            <td>No</td>
+            <td>None; PM2 Plus is a hosted, paid dashboard</td>
+            <td>Not built in</td>
             <td>No</td>
             <td>Free CLI; PM2 Plus from ~$39/mo</td>
           </tr>
           <tr>
             <th scope="row">hotel</th>
             <td>Browser UI (<code>.localhost</code>)</td>
-            <td>No</td>
-            <td>No</td>
-            <td>Free (no recent releases)</td>
+            <td>Not built in</td>
+            <td>Gives each app a random port</td>
+            <td>Free (last release 2023)</td>
           </tr>
           <tr>
             <th scope="row">exo</th>
             <td>Browser UI (Procfile / Compose)</td>
+            <td>Not built in</td>
             <td>No</td>
-            <td>No</td>
-            <td>Free (no recent releases)</td>
+            <td>Free (last release 2021)</td>
           </tr>
         </tbody>
       </table>
-    </div>
-    <div class="vs">
-      <div><h3>vs. PM2</h3><p>PM2's dashboard, PM2 Plus, starts around $39/month. DevWebUI's GUI is free, bundled, and adds MCP.</p></div>
-      <div><h3>vs. hotel</h3><p>hotel starts apps over local <code>.localhost</code> domains. DevWebUI adds live metrics, error de-duplication, port-conflict detection and 43 MCP tools.</p></div>
-      <div><h3>vs. exo</h3><p>exo is a Procfile- and Compose-compatible dev process manager. DevWebUI groups servers per repo and ships the same controls over MCP.</p></div>
     </div>
     </div>
   </section>
@@ -831,7 +753,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
       </details>
       <details class="faq-item">
         <summary>Does DevWebUI handle port conflicts?</summary>
-        <p class="faq-a">Yes. DevWebUI detects clashes on a port, names the process holding it, and frees it in one click, no shell required. This sits alongside DevWebUI's live status, CPU, memory and log view for every process it manages, so a blocked dev server is easy to spot without hunting for the culprit at a terminal.</p>
+        <p class="faq-a">Yes. DevWebUI detects clashes on a port, names the process holding it, and frees it from the pane, no shell required, asking before it ends a program it did not start. By default, starting a server also ends whatever already listens on its declared port; you can turn that off in Settings. This sits alongside DevWebUI's live status, CPU, memory and log view for every process it manages, so a blocked dev server is easy to spot without hunting for the culprit at a terminal.</p>
       </details>
       <details class="faq-item">
         <summary>Does DevWebUI work offline?</summary>
@@ -843,9 +765,13 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
       </details>
       <details class="faq-item">
         <summary>How is DevWebUI different from PM2, hotel, or exo?</summary>
-        <p class="faq-a">All three are process managers for local dev servers. PM2's own web dashboard, PM2 Plus, is a paid add-on starting around $39/month over its free CLI. hotel and exo are free, browser-based process managers. DevWebUI is free end-to-end and adds an MCP server with 43 tools, so AI agents can drive the same daemon you click.</p>
+        <p class="faq-a">All three are process managers for local dev servers. PM2's own web dashboard, PM2 Plus, is a paid add-on starting around $39/month over its free CLI. hotel and exo are free, browser-based process managers. DevWebUI is free for noncommercial use and adds an MCP server with 43 tools, so AI agents can drive the same daemon you click.</p>
       </details>
     </div>
+    <div class="local">
+      <p>Built with Bun + Hono, Vue 3 + Vite, shadcn-vue, Tailwind v4 and a zero-dependency MCP engine.</p>
+    </div>
+    <figure class="studio-note" aria-label="LunarWerx studio note"><blockquote style="margin:0">"We built DevWebUI so humans and AI coding agents control the exact same local daemon: you click in one pane, your agent calls 43 MCP tools, and neither drifts out of sync."<cite>- Michael Griswold, LunarWerx</cite></blockquote></figure>
     </div>
   </section>
 
@@ -853,7 +779,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
     <div class="wrap foot-cta">
       <div>
         <h2>Stop babysitting <code>bun run dev</code></h2>
-        <p class="lead">Drop a <code>.devwebui</code> file in your repo, open the pane, and hand the same controls to your agents.</p>
+        <p class="lead">Runs from source with Bun on Windows, macOS and Linux, on your own machine, no account needed. On Windows it also sits in your tray: Open, Rebuild &amp; Restart, Restart, Stop all processes, Quit.</p>
         <a class="btn btn-primary" href="https://github.com/LunarWerxs/devwebui#quick-start" target="_blank" rel="noopener">Get the source on GitHub</a>
       </div>
       <div class="run" aria-label="Quick start commands">

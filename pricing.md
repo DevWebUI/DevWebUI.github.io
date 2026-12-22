@@ -16,7 +16,7 @@ account_required: false
 cloud_required: false
 open_source: false
 source_available: true
-version: 0.8.7
+version: 1.2.0
 ```
 
 ## Summary
@@ -35,9 +35,8 @@ entirely on your own machine.
   process it manages.
 - The full MCP server (43 tools) for AI agents to drive the same daemon.
 - The CLI, the Windows tray app, and the source.
-- Every feature on the roadmap ships free too; there is no "pro" edition planned.
 
-## Optional extras (both free, both off by default)
+## Optional extras (both free)
 
 | Extra | Cost | Requires an account? | Default |
 |---|---|---|---|
