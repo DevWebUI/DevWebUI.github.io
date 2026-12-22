@@ -67,7 +67,10 @@
         chat: function () { return pick(['GET /products 200 in ', 'GET /cart/81 200 in ', 'POST /cart 201 in ', 'GET /health 200 in ']) + rnd(2, 38) + ' ms'; } },
       { id: 'web', name: 'Vite dev', command: 'vite --port 5173', port: 5173, color: '#2fec78', mem: 118,
         boot: ['VITE ready in 312 ms', 'Local: http://localhost:5173/'],
-        chat: function () { return '[vite] hmr update /src/' + pick(['Cart.vue', 'pages/Home.vue', 'ProductCard.vue', 'styles.css']); } },
+        chat: function () {
+          return Math.random() < 0.5 ? '[vite] hmr update /src/' + pick(['Cart.vue', 'pages/Home.vue', 'ProductCard.vue', 'styles.css'])
+            : pick(['GET / 200 in ', 'GET /src/main.ts 200 in ', 'GET /cart 200 in ', 'GET /products/81 200 in ']) + rnd(2, 24) + ' ms';
+        } },
       { id: 'queue', name: 'Worker', command: 'bun run worker', color: '#f97522', mem: 61, boot: ['worker up, waiting for jobs'],
         chat: function () {
           if (find('redis').status !== 'running') return { err: REFUSED };
@@ -81,21 +84,27 @@
   });
   addProject({
     id: 'docs', name: 'Docs site', autostart: false, processes: [
-      { id: 'docs', name: 'Astro docs', command: 'astro dev --port 4321', port: 4321, color: '#e879b9', mem: 96, blocked: { name: 'node', pid: 18244 },
-        boot: ['astro ready in 428 ms', 'Local http://localhost:4321/'] }
+      { id: 'docs', name: 'Astro docs', command: 'astro dev --port 4321', port: 4321, color: '#e879b9', mem: 96,
+        boot: ['astro ready in 428 ms', 'Local http://localhost:4321/'],
+        chat: function () { return pick(['GET /guides/setup 200 in ', 'GET /reference 200 in ', 'GET / 200 in ']) + rnd(3, 30) + ' ms'; } }
     ]
   });
   function find(id) { return procs.filter(function (p) { return p.id === id; })[0]; }
 
   /* ---------- what a server does ---------- */
+  function lineText(line) { return line.n > 1 ? line.t + '  \u00d7' + line.n : line.t; }
   function write(p, text, err) {
-    p.log.push({ t: text, e: err ? 'e' : text.charAt(0) === '$' ? 'c' : '' });
+    var last = p.log[p.log.length - 1], again = !!err && !!last && last.t === text;
+    if (again) last.n += 1;
+    else p.log.push({ t: text, n: 1, e: err ? 'e' : text.charAt(0) === '$' ? 'c' : '' });
     if (p.log.length > 90) p.log.shift();
     if (err) {
       var hit = errors.filter(function (e) { return e.p === p && e.t === text; })[0];
-      if (hit) { hit.n += 1; hit.at = Date.now(); } else errors.unshift({ p: p, t: text, n: 1, at: Date.now(), src: 'Stderr' });
+      if (hit) { hit.n += 1; hit.at = Date.now(); hit.fixed = false; } else errors.unshift({ p: p, t: text, n: 1, at: Date.now(), src: 'Stderr' });
     }
-    if (ui.mode === 'log' && ui.sel === p) appendLog(p.log[p.log.length - 1]);
+    if (ui.mode !== 'log' || ui.sel !== p) return;
+    if (again && logBox && logBox.lastChild) logBox.lastChild.textContent = lineText(last);
+    else appendLog(p.log[p.log.length - 1]);
   }
   function set(p, status) { p.status = status; draw(); }
   function after(p, ms, fn) { clearTimeout(p.timer); p.timer = setTimeout(fn, CALM ? 0 : ms); }
@@ -114,8 +123,8 @@
       }
       p.since = Date.now(); p.cpu = rnd(4, 14); p.mem = p.mem0; p.next = Date.now() + 1200;
       p.boot.forEach(function (l) { write(p, l); });
-      if (p.id === 'redis' && find('queue').status === 'running') write(find('queue'), 'connected to redis on 6379');
       set(p, 'running');
+      if (p.id === 'redis') recovered();
     });
   }
   function stop(p, then) {
@@ -129,11 +138,31 @@
       if (then) then();
     });
   }
+  /* ---------- one error on request, and its one-press fix ---------- */
+  function recovered() {
+    var hit = errors.filter(function (e) { return e.t === REFUSED && !e.fixed; });
+    if (!hit.length) return;
+    hit.forEach(function (e) { e.fixed = true; });
+    if (find('queue').status === 'running') write(find('queue'), 'connected to redis on 6379');
+    ui.sig = '';
+    draw();
+  }
+  function breakRedis() {
+    var redis = find('redis'), queue = find('queue');
+    if (queue.status !== 'running') { queue.status = 'running'; queue.since = Date.now(); queue.cpu = 2; queue.mem = queue.mem0; }
+    clearTimeout(redis.timer);
+    redis.cpu = redis.mem = 0; redis.status = 'stopped';
+    write(redis, 'Redis was stopped');
+    queue.next = Date.now() + 1000;
+    for (var i = 0; i < 12; i++) write(queue, REFUSED, true);
+    showErrors(queue);
+  }
+  function open_() { return errors.filter(function (e) { return !e.fixed; }); }
   function restart(p) { stop(p, function () { start(p); }); }
   function active(list) { return list.filter(function (p) { return p.status === 'running'; }).length; }
 
   /* ---------- the window ---------- */
-  var ui = { mode: 'log', sel: find('queue'), errOf: null, cards: false, q: '', filter: '' };
+  var ui = { mode: 'log', sel: find('web'), errOf: null, cards: false, q: '', filter: '' };
   var liveN = el('span'), live = el('div', { 'class': 'p-live' }, [el('i'), el('b', { text: 'Live' }), el('span', {}, [liveN, el('span', { 'class': 'a', text: ' active' })])]);
   var bellN = el('span', { 'class': 'bell-n' });
   var bell = btn('ib', 'bell', 'Notifications', function () { showErrors(null); });
@@ -221,8 +250,9 @@
     var n = active(procs);
     put(liveN, '\u00b7 ' + n + ' of ' + procs.length);
     live.classList.toggle('off', !n);
-    bellN.hidden = !errors.length;
-    put(bellN, errors.length > 9 ? '9+' : String(errors.length));
+    var bad = open_().length;
+    bellN.hidden = !bad;
+    put(bellN, bad > 9 ? '9+' : String(bad));
     projects.forEach(function (pr) {
       if (!pr.n) return;
       var a = active(pr.procs);
@@ -232,7 +262,7 @@
     procs.forEach(function (p) {
       var u = p.ui;
       if (!u || !u.root.isConnected) return;
-      var on = p.status === 'running', mine = errors.filter(function (e) { return e.p === p; }).length;
+      var on = p.status === 'running', mine = open_().filter(function (e) { return e.p === p; }).length;
       u.root.classList.toggle('dim', !on);
       u.root.classList.toggle('sel', ui.mode === 'log' && ui.sel === p);
       put(u.st, p.status.charAt(0).toUpperCase() + p.status.slice(1));
@@ -265,7 +295,7 @@
     var stick = logBox.scrollHeight - logBox.scrollTop - logBox.clientHeight < 40;
     var none = logBox.querySelector('.none');
     if (none) none.remove();
-    logBox.appendChild(el('div', { 'class': line.e, text: line.t }));
+    logBox.appendChild(el('div', { 'class': line.e, text: lineText(line) }));
     if (logBox.childNodes.length > 90) logBox.removeChild(logBox.firstChild);
     if (stick) logBox.scrollTop = logBox.scrollHeight;
   }
@@ -291,14 +321,17 @@
   function showErrors(p) { ui.mode = 'errors'; ui.errOf = p; ui.sig = ''; logBox = null; draw(); }
   function drawErrors() {
     var mine = errors.filter(function (e) { return !ui.errOf || e.p === ui.errOf; });
-    var sig = mine.map(function (e) { return e.p.id + e.t; }).join('|') || 'none';
+    var sig = mine.map(function (e) { return e.p.id + e.t + !!e.fixed + (find('redis').status === 'running'); }).join('|') || 'none';
     if (sig !== ui.sig) {
       ui.sig = sig;
       var box = el('div', { 'class': 'errs' });
       mine.forEach(function (e) {
         e.nEl = el('span', { 'class': 'x' });
         e.atEl = el('span');
-        box.appendChild(el('div', { 'class': 'ecard' }, [el('div', {}, [el('b', { text: e.p.name }), el('span', { text: e.src }), e.nEl, e.atEl]), el('pre', { text: e.t })]));
+        var fix = null;
+        if (e.fixed) fix = el('p', { 'class': 'ok', text: 'Fixed. Redis is running and the worker reconnected.' });
+        else if (e.t === REFUSED && find('redis').status !== 'running') fix = el('button', { 'class': 'fix', text: 'Start Redis', on: function () { start(find('redis')); } });
+        box.appendChild(el('div', { 'class': 'ecard' + (e.fixed ? ' done' : '') }, [el('div', {}, [el('b', { text: e.p.name }), el('span', { text: e.src }), e.nEl, e.atEl]), el('pre', { text: e.t }), fix]));
       });
       if (!mine.length) box.appendChild(el('div', { 'class': 'none', text: 'No errors recorded.' }));
       drawer.textContent = '';
@@ -376,7 +409,7 @@
     restart_process: function () { var p = ui.sel; showLog(p); restart(p); flash([p]); return p.name + ' restarting'; },
     list_errors: function () {
       showErrors(null);
-      return errors.length ? errors.map(function (e) { return e.p.name + ' \u00d7' + e.n; }).join(', ') : 'no errors';
+      return open_().length ? open_().map(function (e) { return e.p.name + ' \u00d7' + e.n; }).join(', ') : 'no errors';
     },
     free_port: function () {
       var p = procs.filter(function (q) { return q.blocked; })[0];
@@ -453,17 +486,24 @@
     });
     draw();
   }
-  // Two servers have been up for a while, and the worker is failing because Redis is down.
-  [['api', 286], ['web', 281], ['queue', 34]].forEach(function (s) {
+  // Everything has been up for a while, and everything is fine.
+  [['redis', 290], ['api', 286], ['web', 281], ['queue', 274], ['docs', 198]].forEach(function (s) {
     var p = find(s[0]);
-    p.status = 'running'; p.since = Date.now() - s[1] * 1000; p.cpu = rnd(1, 4); p.mem = p.mem0; p.next = Date.now() + 900;
+    p.status = 'running'; p.since = Date.now() - s[1] * 1000; p.cpu = rnd(1, 4); p.mem = p.mem0; p.next = Date.now() + 900 + rnd(0, 900);
     write(p, '$ ' + p.command);
     p.boot.forEach(function (l) { write(p, l); });
-    for (var i = 0; i < 5; i++) { var l = p.chat(); if (l.err) write(p, l.err, true); else write(p, l); }
+    if (p.id !== 'web') for (var i = 0; i < 5; i++) write(p, p.chat());
   });
-  errors[0].n = 34;
+  ['GET / 200 in 18 ms', 'GET /src/main.ts 200 in 6 ms', '[vite] hmr update /src/Cart.vue', 'GET /cart 200 in 11 ms',
+    '[vite] hmr update /src/styles.css', 'GET /products/81 200 in 9 ms', '[vite] hmr update /src/pages/Home.vue'].forEach(function (l) { write(find('web'), l); });
   build();
   showLog(ui.sel);
+  $('breakIt').hidden = false;
+  $('breakIt').addEventListener('click', function () {
+    closeAsk(); closeMenu();
+    breakRedis();
+    pane.scrollIntoView({ block: 'nearest', behavior: CALM ? 'auto' : 'smooth' });
+  });
 
   var seen = true;
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(pane);
@@ -476,9 +516,6 @@
     var vis = new IntersectionObserver(function (l) { l.forEach(function (e) { e.target.classList.toggle('play', e.isIntersecting); }); }, { threshold: 0.3 });
     document.querySelectorAll('[data-play]').forEach(function (n) { vis.observe(n); });
   }
-  var once = 148;
-  if (!CALM) setInterval(function () { if (!document.hidden && document.querySelector('.f-err.play')) { once += 1; $('once').textContent = '\u00d7' + once; } }, 500);
-
   var tp = $('tryPort'), tb = tp.querySelector('button'), step = 0;
   tb.hidden = false;
   tb.addEventListener('click', function () {

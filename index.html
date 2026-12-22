@@ -238,14 +238,25 @@
     .f-port { grid-column: span 5; border-right: 1px solid var(--line); border-bottom: 0; }
     .f-rest { grid-column: span 7; border-bottom: 0; display: grid; align-content: space-between; gap: 18px; }
     .f-rest div + div { padding-top: 18px; border-top: 1px solid var(--line); }
-    .dedupe { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 20px; margin-top: 22px; align-items: center; }
-    .flood { height: 148px; overflow: hidden; font: 400 13.5px/1.75 var(--mono); color: var(--red); white-space: nowrap; }
-    .flood div { will-change: transform; }
-    .play .flood div { animation: flood 4s linear infinite; }
-    @keyframes flood { to { transform: translateY(-14em); } }
-    .once { padding-left: 20px; border-left: 2px solid var(--indigo-ink); }
-    .once b { display: block; font: 700 3.1rem/1 var(--mono); letter-spacing: -.07em; font-variant-numeric: tabular-nums; }
-    .once span { color: var(--muted); font-size: .95rem; }
+    .f-err { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 24px; align-items: center; }
+    .one { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--panel); color: var(--muted); font-size: 14px; }
+    .one div { display: flex; align-items: center; gap: 8px; }
+    .one b { color: var(--ink); }
+    .one .x { margin-left: auto; padding: 2px 9px; border-radius: 6px; background: var(--raise); color: var(--ink); font: 700 1.25rem var(--mono); }
+    .one code { color: var(--red); font-size: 13px; overflow-wrap: anywhere; }
+
+    /* Real captures of the app */
+    #screens h2 + .lead-s { margin-top: 8px; color: var(--muted); }
+    .shot { margin: 28px 0 0; min-width: 0; }
+    .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line-2); border-radius: 12px; }
+    .shot figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; }
+    .shot figcaption b { color: var(--ink); }
+    .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 0 24px; align-items: start; }
+    .shots .shot:first-child { grid-row: span 2; }
+    .stage-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+    .ecard .fix { margin-top: 10px; min-height: 40px; padding: 0 18px; border: 0; border-radius: 8px; background: #4f46e5; color: #fff; font-weight: 600; }
+    .ecard .ok { margin-top: 10px; color: var(--green); font-size: 14px; font-weight: 600; }
+    .ecard.done pre { color: var(--muted); }
     .tray { width: 214px; margin-top: 22px; padding: 6px; border: 1px solid var(--line-2); border-radius: 9px; background: var(--raise); font-size: .97rem; }
     .tray li { padding: 5px 12px; border-radius: 5px; }
     .tray li:last-child { margin-top: 5px; padding-top: 8px; border-top: 1px solid var(--line-2); border-radius: 0; }
@@ -340,7 +351,9 @@
       .p-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 236px; }
       .drawer { border-left: 0; border-top: 1px solid var(--line-2); }
       .d-f { display: none; }
-      .steps, .local, .vs, .foot-cta { grid-template-columns: minmax(0, 1fr); }
+      .steps, .local, .vs, .foot-cta, .shots, .f-err { grid-template-columns: minmax(0, 1fr); }
+      .shots { grid-template-rows: none; }
+      .shots .shot:first-child { grid-row: auto; }
       .f-err, .f-tray, .f-port, .f-rest { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--line); }
       .f-rest { border-bottom: 0; }
       .both { grid-template-columns: minmax(0, 1fr); gap: 34px; }
@@ -374,8 +387,6 @@
       .how > div + div { border-left: 0; border-top: 1px solid var(--line-2); }
       #src { font-size: 16px; min-height: 270px; padding: 14px; }
       .f { padding: 20px 16px; }
-      .dedupe { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-      .flood { height: 118px; }
       .foot-inner { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 360px) {
@@ -627,9 +638,9 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
     </div>
     <div class="stage">
       <div class="pane" id="pane" role="region" aria-label="Sample DevWebUI pane you can click">
-        <noscript><style>.pane { height: auto !important; } .stage-note { display: none; }</style><img src="screenshot-1152.webp" width="1440" height="610" style="width:100%;height:auto" alt="DevWebUI managing local dev servers, two projects with running and stopped processes, each showing live status, port, uptime, CPU and memory."></noscript>
+        <noscript><style>.pane { height: auto !important; } .stage-note { display: none; }</style><img src="shot-main.webp" width="1500" height="1067" style="width:100%;height:auto" alt="DevWebUI managing local dev servers, two projects with running and stopped processes, each showing live status, port, uptime, CPU and memory."></noscript>
       </div>
-      <div class="stage-note"><span>Sample projects, simulated in this page. Press anything.</span></div>
+      <div class="stage-note"><span>Sample projects, simulated in this page. Press anything.</span><button type="button" class="call" id="breakIt" hidden>See how an error is handled</button></div>
       <div class="agent" id="agent" hidden>
         <span>Same pane, driven by an agent</span>
         <div class="calls">
@@ -645,6 +656,19 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
   </header>
 
   <main>
+  <section id="screens">
+    <div class="wrap">
+    <h2>The real app</h2>
+    <p class="lead-s">DevWebUI itself, running a made-up storefront and docs site.</p>
+    <figure class="shot"><img src="shot-main.webp" width="1500" height="1067" alt="DevWebUI's main pane with two projects and five processes, all running, with port, uptime, CPU and memory" decoding="async"><figcaption><b>Main pane.</b> Every project and server, green at a glance.</figcaption></figure>
+    <div class="shots">
+      <figure class="shot"><img src="shot-log.webp" width="839" height="1150" alt="The log drawer for Vite dev showing its ready line and hot reload updates" loading="lazy" decoding="async"><figcaption><b>Logs.</b> One server's output, with a line filter and older history.</figcaption></figure>
+      <figure class="shot"><img src="shot-conflict.webp" width="770" height="310" alt="A warning that port 4321 is held by node, naming its process id and command, with a Kill anyway button" loading="lazy" decoding="async"><figcaption><b>Port conflict.</b> It names what holds the port and asks before ending it.</figcaption></figure>
+      <figure class="shot"><img src="shot-errors.webp" width="839" height="640" alt="The notifications drawer with one error from the worker, counted many times" loading="lazy" decoding="async"><figcaption><b>Errors.</b> A repeating error is one entry with a count.</figcaption></figure>
+    </div>
+    </div>
+  </section>
+
   <section id="how">
     <div class="wrap">
     <h2>Three steps to a calmer terminal</h2>
@@ -679,12 +703,13 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
     <div class="wrap">
     <h2>Your fleet of dev servers, one control plane</h2>
     <div class="feat">
-      <div class="f f-err" data-play>
-        <h3>Errors, deduped</h3>
-        <p>A persisted, de-duplicated error log survives restarts and crashes, and agents can read it too.</p>
-        <div class="dedupe" aria-hidden="true">
-          <div class="flood"><div>Error: connect ECONNREFUSED 127.0.0.1:6379<br>Error: connect ECONNREFUSED 127.0.0.1:6379<br>Error: connect ECONNREFUSED 127.0.0.1:6379<br>Error: connect ECONNREFUSED 127.0.0.1:6379<br>Error: connect ECONNREFUSED 127.0.0.1:6379<br>Error: connect ECONNREFUSED 127.0.0.1:6379<br>Error: connect ECONNREFUSED 127.0.0.1:6379<br>Error: connect ECONNREFUSED 127.0.0.1:6379<br>Error: connect ECONNREFUSED 127.0.0.1:6379<br>Error: connect ECONNREFUSED 127.0.0.1:6379<br>Error: connect ECONNREFUSED 127.0.0.1:6379<br>Error: connect ECONNREFUSED 127.0.0.1:6379<br>Error: connect ECONNREFUSED 127.0.0.1:6379<br>Error: connect ECONNREFUSED 127.0.0.1:6379<br>Error: connect ECONNREFUSED 127.0.0.1:6379<br>Error: connect ECONNREFUSED 127.0.0.1:6379<br></div></div>
-          <div class="once"><b id="once">×148</b><span>same error, one entry</span></div>
+      <div class="f f-err">
+        <div><h3>Errors, deduped</h3>
+        <p>A persisted, de-duplicated error log survives restarts and crashes, and agents can read it too.</p></div>
+        <div class="one" aria-label="Example: one error entry counted 150 times">
+          <div><b>Worker</b><span>Stderr</span><span class="x">×150</span></div>
+          <code>Error: connect ECONNREFUSED 127.0.0.1:6379</code>
+          <span>150 lines in the terminal, one entry here.</span>
         </div>
       </div>
       <div class="f f-tray">
@@ -861,7 +886,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
       </div>
       <div class="foot-legal">
         PolyForm Noncommercial · v1.2.0 · Sponsored by <a href="https://lunarwerx.com/" target="_blank" rel="noopener">LunarWerx Studios</a><br />
-        Last updated: <time datetime="2026-12-21">2026-12-21</time>
+        Last updated: <time datetime="2026-12-22">2026-12-22</time>
       </div>
     </div>
     <nav class="foot-fleet" aria-label="Other LunarWerx products">
