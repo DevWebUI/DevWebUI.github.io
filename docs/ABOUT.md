@@ -53,14 +53,14 @@ edit the dossier, not this block. Everything ABOVE the marker is yours.
 - **Landing page hero** - Primary landing page introducing DevWebUI as a GUI and MCP control plane for local dev servers, with headline, tagline and call-to-action. - `index.html`
 - **How it works guide** - Three-step setup guide: drop .devwebui config, open the pane, and control servers via GUI or agents. - `index.html`
 - **Feature showcase cards** - Six feature cards describing one-click control, MCP integration, project grouping, port conflict detection, error deduplication, and Windows tray app. - `index.html`
-- **Human vs. agent comparison** - Side-by-side comparison: humans get a GUI with status/CPU/memory/logs; agents get 31 MCP tools for the same daemon. - `index.html`
+- **Human vs. agent comparison** - Side-by-side comparison: humans get a GUI with status/CPU/memory/logs; agents get 43 MCP tools for the same daemon. - `index.html`
 - **Competitor comparison** - Direct feature comparison with PM2 (paid dashboard), hotel (lightweight, no monitoring), and exo; clarifies DevWebUI's free pricing and MCP capabilities. - `index.html`
 - **FAQ section** - Structured FAQPage with Q&A on pricing, licensing, platform support, and roadmap. - `index.html`
 - **404 error page** - Branded not-found page with navigation back to home; GitHub Pages serves on 404 errors. - `404.html`
 - **Metadata and schema markup** - JSON-LD SoftwareApplication, Organization, BreadcrumbList and FAQPage schema for SEO and AI indexing; Open Graph and Twitter card images. - `index.html`
 - **AI agent discovery files (llms.txt, llms-full.txt, pricing.md, AI-crawler robots.txt)** - Machine-readable product briefs (llms.txt, llms-full.txt, pricing.md) plus a robots.txt that explicitly allowlists named AI answer-engine and training crawlers (ChatGPT-User, Claude-SearchBot, PerplexityBot, GPTBot, ClaudeBot, etc.) rather than relying on the wildcard rule, all listed in sitemap.xml, so agents and answer engines can read and cite the product directly. - `llms.txt`, `robots.txt`, `pricing.md`
 - **Discord community badge** - A theme-adaptive, dismissible floating widget inviting visitors to join the LunarWerx Discord server; picks a light or dark skin at runtime by measuring the page's own background luminance, shared across the whole LunarWerx fleet of sites. - `index.html`
-- **Cross-product footer navigation** - Footer nav links out to sibling LunarWerx Studios products (RepoYeti, AgentHydra, ReDesign, SageThumbs, QuickDictate) for fleet cross-promotion. - `index.html`
+- **Cross-product footer navigation** - Footer nav links out to sibling LunarWerx Studios products (RepoYeti, SageThumbs, QuickDictate) for fleet cross-promotion. - `index.html`
 
 ### Where to add a new one
 

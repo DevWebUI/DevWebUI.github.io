@@ -14,7 +14,7 @@ DevWebUI is a free, source-available GUI and MCP control plane that runs every l
 ## Key capabilities
 
 - One-click control: start, stop, and restart any dev server with live status, CPU, memory, and streamed logs.
-- MCP-native: ships a zero-dependency MCP server with 31 tools driving the same daemon as the GUI.
+- MCP-native: ships a zero-dependency MCP server with 43 tools driving the same daemon as the GUI.
 - One panel per project: `.devwebui` files group every process under one collapsible header, remembered on restart.
 - Port-conflict rescue: detects clashes on a port, names the process holding it, and frees it in one click.
 - Persistent de-duplicated error log: survives restarts and crashes, readable in the pane and by agents over MCP.
@@ -24,7 +24,7 @@ DevWebUI is a free, source-available GUI and MCP control plane that runs every l
 
 | Tool | Local GUI | MCP server | Port-conflict rescue | Pricing |
 | --- | --- | --- | --- | --- |
-| DevWebUI | Bundled web pane + Windows tray | 31 MCP tools (same daemon) | Detect and free in one click | Free personal (PolyForm Noncommercial); commercial quote |
+| DevWebUI | Bundled web pane + Windows tray | 43 MCP tools (same daemon) | Detect and free in one click | Free personal (PolyForm Noncommercial); commercial quote |
 | PM2 / PM2 Plus | Paid web dashboard (PM2 Plus) | No | No | Free CLI; PM2 Plus from ~$39/mo |
 | hotel | Browser UI (`.localhost`) | No | No | Free (no recent releases) |
 | exo | Browser UI (Procfile / Compose) | No | No | Free (no recent releases) |

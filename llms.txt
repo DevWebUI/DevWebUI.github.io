@@ -6,7 +6,7 @@ DevWebUI runs every dev server in a repo from one pane. Drop a `.devwebui` file 
 
 ## Key facts
 - One-click control: start, stop and restart any dev server, with live status, CPU, memory and logs, no shell required.
-- MCP-native: ships an MCP server with 31 tools so AI agents can drive the same daemon you click.
+- MCP-native: ships an MCP server with 43 tools so AI agents can drive the same daemon you click.
 - One panel per project: a `.devwebui` file groups every process under one collapsible header, remembered on restart.
 - Port-conflict rescue: detects a taken port, names the process holding it, and frees it in one click.
 - Persistent, de-duplicated error log survives restarts and crashes, and agents can read it too.
