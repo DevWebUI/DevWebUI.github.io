@@ -6,7 +6,7 @@
 
 ## What it is
 
-A static landing page for DevWebUI, a source-available GUI and MCP control plane for local dev servers. Describes the product's features, comparison with competitors (PM2, hotel, exo), and links to the GitHub repository. Deployed to devwebui.lunarwerx.com via GitHub Pages with zero build dependencies.
+A static landing page for DevWebUI, a GUI and MCP control plane for local dev servers. Describes the product's features, comparison with competitors (PM2, hotel, exo), and links to the GitHub repository. Deployed to devwebui.lunarwerx.com via GitHub Pages with zero build dependencies.
 
 ## Things not to forget
 
@@ -35,7 +35,7 @@ edit the dossier, not this block. Everything ABOVE the marker is yours.
 - **Live at:** https://devwebui.lunarwerx.com/
 - **Entry points:** `site_root`
 - **Deploys via:** github-pages
-- **Domain:** process management, dev servers, MCP integration, local-first, source-available, GUI + CLI, agent tooling
+- **Domain:** process management, dev servers, MCP integration, local-first, GUI + CLI, agent tooling
 - **Remote:** https://github.com/DevWebUI/DevWebUI.github.io.git
 
 ### Architecture

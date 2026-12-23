@@ -6,7 +6,7 @@ Machine-readable pricing summary for agentic buyers and comparison engines.
 product: DevWebUI
 vendor: LunarWerx Studios
 homepage: https://devwebui.lunarwerx.com/
-repository: https://github.com/LunarWerxs/devwebui
+downloads: https://github.com/LunarWerxs/DevWebUI/releases/latest
 license: PolyForm-Noncommercial-1.0.0
 commercial_use: licence required, quoted on request
 price: 0
@@ -15,14 +15,14 @@ billing_model: none
 account_required: false
 cloud_required: false
 open_source: false
-source_available: true
-version: 1.2.0
+source_available: false
+version: 1.3.0
 ```
 
 ## Summary
 
 DevWebUI is free for personal and other noncommercial use under the PolyForm Noncommercial
-License 1.0.0: run it, read and change the source, and share it for those purposes. Every
+License 1.0.0: run it for those purposes. Every
 feature is included, with no subscription, no seat count and no usage cap. Commercial use,
 such as running it for a for-profit business or building it into a paid product, needs a
 separate licence from LunarWerx, quoted on request at
@@ -34,7 +34,7 @@ entirely on your own machine.
 - The full GUI: one-click start/stop/restart, live status, CPU, memory and log view for every
   process it manages.
 - The full MCP server (43 tools) for AI agents to drive the same daemon.
-- The CLI, the Windows tray app, and the source.
+- The CLI and the Windows tray app.
 
 ## Optional extras (both free)
 
@@ -64,4 +64,4 @@ people commonly compare DevWebUI against, are free.
 - Full brief: https://devwebui.lunarwerx.com/llms-full.txt
 - License text: https://github.com/LunarWerxs/devwebui/blob/main/LICENSE
 - Licensing summary: https://github.com/LunarWerxs/devwebui/blob/main/LICENSING.md
-- Source: https://github.com/LunarWerxs/devwebui
+- Downloads: https://github.com/LunarWerxs/DevWebUI/releases/latest

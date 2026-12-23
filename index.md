@@ -2,14 +2,14 @@
 
 > GUI + MCP control plane for your local dev servers. Humans click, agents automate the same daemon.
 
-Last updated: 2026-12-22. Current version: 1.2.0. Publisher: LunarWerx Studios (LunarWerx LLC).
+Last updated: 2026-12-23. Current version: 1.3.0. Publisher: LunarWerx Studios (LunarWerx LLC).
 Canonical URL: https://devwebui.lunarwerx.com/
 Pricing (machine-readable): https://devwebui.lunarwerx.com/pricing.md
-Source: https://github.com/LunarWerxs/devwebui
+Downloads: https://github.com/LunarWerxs/DevWebUI/releases/latest
 
 ## What is DevWebUI?
 
-DevWebUI is a free, source-available GUI and MCP control plane that runs every local dev server in a repo from one pane. Drop a `.devwebui` file listing a project's servers, then start, stop, and restart them by click, or let an AI coding agent drive the exact same daemon over MCP so nothing drifts between the UI and your agent.
+DevWebUI is a free GUI and MCP control plane that runs every local dev server in a repo from one pane. Drop a `.devwebui` file listing a project's servers, then start, stop, and restart them by click, or let an AI coding agent drive the exact same daemon over MCP so nothing drifts between the UI and your agent.
 
 ## Key capabilities
 
@@ -18,7 +18,7 @@ DevWebUI is a free, source-available GUI and MCP control plane that runs every l
 - One panel per project: `.devwebui` files group every process under one collapsible header, remembered on restart.
 - Port-conflict rescue: detects clashes on a port, names the process holding it and frees it; by default it also clears a server's port before starting it.
 - Persistent de-duplicated error log: survives restarts and crashes, readable in the pane and by agents over MCP.
-- Windows tray app: runs the daemon hidden with no console window, plus cross-platform source execution via Bun on Windows, macOS, and Linux.
+- Windows tray app: runs the daemon hidden with no console window, plus one download each for Windows, macOS, and Linux that updates itself.
 
 ## Comparison
 
@@ -41,5 +41,5 @@ DevWebUI is a free, source-available GUI and MCP control plane that runs every l
 - Contact and support: https://devwebui.lunarwerx.com/contact.html
 - Full AI brief: https://devwebui.lunarwerx.com/llms-full.txt
 - Short AI brief: https://devwebui.lunarwerx.com/llms.txt
-- GitHub source and issues: https://github.com/LunarWerxs/devwebui
+- GitHub downloads and issues: https://github.com/LunarWerxs/devwebui
 - LunarWerx Studios: https://lunarwerx.com/

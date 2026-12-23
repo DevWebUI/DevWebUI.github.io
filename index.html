@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>DevWebUI: GUI + MCP control plane for your local dev servers</title>
-  <meta name="description" content="DevWebUI is a free, source-available GUI + MCP control plane for local dev servers: start, stop and monitor processes with live status, CPU, memory and logs." />
+  <meta name="description" content="DevWebUI is a free GUI + MCP control plane for local dev servers: start, stop and monitor processes with live status, CPU, memory and logs." />
   <meta name="theme-color" content="#0a0a0b" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="alternate icon" href="favicon.ico" />
@@ -283,8 +283,8 @@
     .run div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 20px; }
     .run div + div { border-top: 1px solid var(--line); }
     .run code { font-size: 1.12rem; }
-    .run button { min-height: 38px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 8px; background: none; font-size: .95rem; }
-    .run button:hover { background: var(--raise); }
+    .run a { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 8px; font-size: .95rem; text-decoration: none; }
+    .run a:hover { background: var(--raise); }
 
     footer { border-top: 1px solid var(--line); padding-block: 40px 88px; color: var(--muted); font-size: .97rem; }
     .foot-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 48px; }
@@ -464,8 +464,9 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
           "description": "One daemon for your local dev servers: a GUI for you, MCP for your AI agents. Click to start, stop and restart; watch live status, CPU, memory and logs. Same source of truth, zero drift.",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "Windows, macOS, Linux",
-          "softwareVersion": "1.2.0",
-          "dateModified": "2026-12-22",
+          "softwareVersion": "1.3.0",
+          "downloadUrl": "https://github.com/LunarWerxs/DevWebUI/releases/latest",
+          "dateModified": "2026-12-23",
           "url": "https://devwebui.lunarwerx.com/",
           "softwareHelp": "https://github.com/LunarWerxs/devwebui",
           "image": "https://devwebui.lunarwerx.com/share-card.png",
@@ -499,7 +500,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
           "@type": "WebSite",
           "@id": "https://devwebui.lunarwerx.com/#site",
           "name": "DevWebUI",
-          "dateModified": "2026-12-22",
+          "dateModified": "2026-12-23",
           "url": "https://devwebui.lunarwerx.com/",
           "publisher": { "@id": "https://lunarwerx.com/#org" }
         },
@@ -568,7 +569,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
               "name": "What does DevWebUI cost?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Nothing for personal and other noncommercial use: no subscription, no usage limits, and no paywalled features. Commercial use needs a licence from LunarWerx, quoted on request. Run it from source with Bun on any OS. The two optional extras are free too: cross-device settings sync, off until you turn it on, and an anonymous install ping for update checks and daily feature counts, on until you set DEVWEBUI_NO_PING=1."
+                "text": "Nothing for personal and other noncommercial use: no subscription, no usage limits, and no paywalled features. Commercial use needs a licence from LunarWerx, quoted on request. It is one download for Windows, macOS or Linux. The two optional extras are free too: cross-device settings sync, off until you turn it on, and an anonymous install ping for update checks and daily feature counts, on until you set DEVWEBUI_NO_PING=1."
               }
             },
             {
@@ -602,9 +603,9 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
   <header class="hero">
     <div class="hero-text">
       <h1>Run your local dev servers from one pane</h1>
-      <p class="lede" id="about">DevWebUI is a free, source-available control plane that starts, stops and restarts your local dev servers with live status, CPU, memory and logs, by click or over MCP.</p>
+      <p class="lede" id="about">DevWebUI is a free control plane that starts, stops and restarts your local dev servers with live status, CPU, memory and logs, by click or over MCP.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/LunarWerxs/devwebui#quick-start" target="_blank" rel="noopener">Get the source on GitHub</a>
+        <a class="btn btn-primary" data-get href="https://github.com/LunarWerxs/DevWebUI/releases/latest/download/devwebui-windows-x64.exe">Download for Windows</a>
         <a class="btn btn-quiet" href="https://github.com/LunarWerxs/devwebui#drive-it-from-an-ai-agent-mcp" target="_blank" rel="noopener">See the 43 MCP tools →</a>
       </div>
     </div>
@@ -770,7 +771,7 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
       </details>
       <details class="faq-item">
         <summary>What does DevWebUI cost?</summary>
-        <p class="faq-a">Nothing for personal and other noncommercial use: no subscription, no usage limits, and no paywalled features. Commercial use needs a licence from LunarWerx, quoted on request. Run it from source with Bun on any OS. The two optional extras are free too: cross-device settings sync, off until you turn it on, and an anonymous install ping for update checks and daily feature counts, on until you set DEVWEBUI_NO_PING=1.</p>
+        <p class="faq-a">Nothing for personal and other noncommercial use: no subscription, no usage limits, and no paywalled features. Commercial use needs a licence from LunarWerx, quoted on request. It is one download for Windows, macOS or Linux. The two optional extras are free too: cross-device settings sync, off until you turn it on, and an anonymous install ping for update checks and daily feature counts, on until you set DEVWEBUI_NO_PING=1.</p>
       </details>
       <details class="faq-item">
         <summary>How is DevWebUI different from PM2, hotel, or exo?</summary>
@@ -788,12 +789,15 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
     <div class="wrap foot-cta">
       <div>
         <h2>Stop babysitting <code>bun run dev</code></h2>
-        <p class="lead">Runs from source with Bun on Windows, macOS and Linux, on your own machine, no account needed. On Windows it also sits in your tray: Open, Rebuild &amp; Restart, Restart, Stop all processes, Quit.</p>
-        <a class="btn btn-primary" href="https://github.com/LunarWerxs/devwebui#quick-start" target="_blank" rel="noopener">Get the source on GitHub</a>
+        <p class="lead">One file, nothing else to install, no account needed. The Windows and Mac programs are signed, and it updates itself. On Windows it sits in your tray.</p>
+        <a class="btn btn-primary" data-get href="https://github.com/LunarWerxs/DevWebUI/releases/latest/download/devwebui-windows-x64.exe">Download for Windows</a>
       </div>
-      <div class="run" aria-label="Quick start commands">
-        <div><code>bun install</code><button type="button" data-copy="bun install">Copy</button></div>
-        <div><code>bun run dev</code><button type="button" data-copy="bun run dev">Copy</button></div>
+      <div class="run" id="download" role="group" aria-label="All downloads">
+        <div><span>Windows</span><a href="https://github.com/LunarWerxs/DevWebUI/releases/latest/download/devwebui-windows-x64.exe">Download</a></div>
+        <div><span>macOS, Apple silicon</span><a href="https://github.com/LunarWerxs/DevWebUI/releases/latest/download/devwebui-macos-arm64.tar.gz">Download</a></div>
+        <div><span>macOS, Intel</span><a href="https://github.com/LunarWerxs/DevWebUI/releases/latest/download/devwebui-macos-x64.tar.gz">Download</a></div>
+        <div><span>Linux x64</span><a href="https://github.com/LunarWerxs/DevWebUI/releases/latest/download/devwebui-linux-x64.tar.gz">Download</a></div>
+        <div><span>Linux ARM</span><a href="https://github.com/LunarWerxs/DevWebUI/releases/latest/download/devwebui-linux-arm64.tar.gz">Download</a></div>
       </div>
     </div>
   </section>
@@ -820,8 +824,8 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
         <a href="/contact.html">Contact</a>
       </div>
       <div class="foot-legal">
-        PolyForm Noncommercial · v1.2.0 · Sponsored by <a href="https://lunarwerx.com/" target="_blank" rel="noopener">LunarWerx Studios</a><br />
-        Last updated: <time datetime="2026-12-22">2026-12-22</time>
+        PolyForm Noncommercial · v1.3.0 · Sponsored by <a href="https://lunarwerx.com/" target="_blank" rel="noopener">LunarWerx Studios</a><br />
+        Last updated: <time datetime="2026-12-23">2026-12-23</time>
       </div>
     </div>
     <nav class="foot-fleet" aria-label="Other LunarWerx products">
@@ -832,6 +836,16 @@ a.lw-parent:hover .lw-tip,a.lw-parent:focus-visible .lw-tip{opacity:1;visibility
     </nav>
     </div>
   </footer>
+<script>
+/* The two main buttons name the visitor's own system. A Mac's chip cannot be read here, so a Mac goes to the list. */
+(function () {
+  var ua = navigator.userAgent, base = 'https://github.com/LunarWerxs/DevWebUI/releases/latest/download/';
+  var pick = /Android|iPhone|iPad/.test(ua) ? ['#download', 'See the downloads']
+    : /Mac/.test(ua) ? ['#download', 'Download for Mac']
+    : /Linux|X11/.test(ua) ? [base + (/aarch64|arm/i.test(ua) ? 'devwebui-linux-arm64.tar.gz' : 'devwebui-linux-x64.tar.gz'), 'Download for Linux'] : null;
+  if (pick) document.querySelectorAll('[data-get]').forEach(function (a) { a.href = pick[0]; a.textContent = pick[1]; });
+})();
+</script>
 <script src="pane.js"></script>
 <!-- LunarWerx Discord badge. Self-contained: no external request, no build step,
      nothing borrowed from the host page's CSS. Everything is namespaced `lwdc-`.
