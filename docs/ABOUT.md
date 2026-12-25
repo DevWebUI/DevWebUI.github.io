@@ -13,7 +13,7 @@ A static landing page for DevWebUI, a GUI and MCP control plane for local dev se
 _The intricacies worth remembering: the gotchas, the half-built parts, the decisions whose
 reason lives nowhere else. Odin never overwrites this section._
 
-- Product version, site VERSION file, and the JSON-LD softwareVersion in index.html are three separate hardcoded copies that must be bumped together by hand - they were already out of sync (pricing.md said 0.8.7 while VERSION said 0.1.0). anchors: `VERSION:1`
+- The product version is written by hand in four files: index.html (JSON-LD softwareVersion and the footer), index.md, llms-full.txt and pricing.md. Bump them together, with their dates and sitemap.xml, when a release is out. The number of MCP tools is written in the same files and llms.txt. anchors: `index.html`
 - robots.txt allowlists AI answer/search crawlers one by one by name (OAI-SearchBot, ChatGPT-User, GPTBot, ClaudeBot, etc.) instead of relying on a wildcard rule, a deliberate choice explained in its own comment so a citation-worthy crawler is never one managed rule change away from losing access. anchors: `robots.txt:6`
 - The floating Discord badge markup in index.html is a generated copy shared across the whole LunarWerx site fleet - its own inline comment warns not to hand-edit it here but to change the canonical source and re-run the install script instead. anchors: `index.html:625`
 - Brand and media assets (icon.svg, favicon.ico, logo-dark.svg, screenshot.png, share-card.png) sit at the repo root next to index.html - there is no assets/ subdirectory, so new images should be dropped at root and referenced with a root-relative path. anchors: `README.md:9`
@@ -40,7 +40,7 @@ edit the dossier, not this block. Everything ABOVE the marker is yours.
 
 ### Architecture
 
-- `./` - Root contains index.html (main landing page), 404.html (not-found page), CNAME (DNS config), VERSION, and the AI-agent discovery files llms.txt/llms-full.txt/pricing.md/sitemap.xml/robots.txt
+- `./` - Root contains index.html (main landing page), 404.html (not-found page), CNAME (DNS config), and the AI-agent discovery files llms.txt/llms-full.txt/pricing.md/sitemap.xml/robots.txt
 - `./ (brand assets, root-level - no assets/ subdirectory exists)` - icon.svg, favicon.ico, logo-dark.svg, screenshot.png and share-card.png all live at repo root alongside index.html, not under an ./assets/ path. screenshot.png is the master; the page loads the screenshot-<width>.webp srcset copies (and the 16/32/48 favicon.ico) that `python scripts/optimize_images.py` writes from it
 - `./docs/` - Project documentation only: README describing the docs/todo split, and todo/ for outstanding work. pricing.md is NOT under docs/ - it is a repo-root file.
 
@@ -53,7 +53,7 @@ edit the dossier, not this block. Everything ABOVE the marker is yours.
 - **Landing page hero** - Primary landing page introducing DevWebUI as a GUI and MCP control plane for local dev servers, with headline, tagline and call-to-action. - `index.html`
 - **How it works guide** - Three-step setup guide: drop .devwebui config, open the pane, and control servers via GUI or agents. - `index.html`
 - **Feature showcase cards** - Six feature cards describing one-click control, MCP integration, project grouping, port conflict detection, error deduplication, and Windows tray app. - `index.html`
-- **Human vs. agent comparison** - Side-by-side comparison: humans get a GUI with status/CPU/memory/logs; agents get 43 MCP tools for the same daemon. - `index.html`
+- **Human vs. agent comparison** - Side-by-side comparison: humans get a GUI with status/CPU/memory/logs; agents get 45 MCP tools for the same daemon. - `index.html`
 - **Competitor comparison** - Direct feature comparison with PM2 (paid dashboard), hotel (lightweight, no monitoring), and exo; clarifies DevWebUI's free pricing and MCP capabilities. - `index.html`
 - **FAQ section** - Structured FAQPage with Q&A on pricing, licensing, platform support, and roadmap. - `index.html`
 - **404 error page** - Branded not-found page with navigation back to home; GitHub Pages serves on 404 errors. - `404.html`
@@ -67,7 +67,7 @@ edit the dossier, not this block. Everything ABOVE the marker is yours.
 - **A new section or feature card** - Add a <section> with class 'wrap' and a .card or .duo-card structure; follow the existing color/icon pattern (--green, --indigo, --blue, --orange) anchors: `index.html`
 - **Comparison with a new process manager** - Add a .card to the #compare section with an <h3>vs. [tool]</h3> and a <p> describing trade-offs anchors: `index.html`
 - **A new FAQ question** - Add a Question/Answer pair to the FAQPage mainEntity array in the JSON-LD schema markup anchors: `index.html`
-- **Update version or product info** - Edit softwareVersion in JSON-LD schema (index.html:300); update VERSION file; mirror in pricing.md:17 anchors: `index.html`, `VERSION:1`, `pricing.md`
+- **Update version or product info** - Edit softwareVersion and dateModified in the JSON-LD schema and the footer of index.html; mirror in index.md, llms-full.txt, pricing.md and sitemap.xml anchors: `index.html`, `pricing.md`
 
 ### Gaps and wants
 

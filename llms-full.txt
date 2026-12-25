@@ -8,8 +8,8 @@ Home: https://devwebui.lunarwerx.com/
 Downloads: https://github.com/LunarWerxs/DevWebUI/releases/latest
 Issues and changelog: https://github.com/LunarWerxs/DevWebUI
 License: PolyForm Noncommercial 1.0.0 (free for noncommercial use; commercial licence on request)
-Current version: 1.3.0
-Last updated: 2026-12-23
+Current version: 1.4.0
+Last updated: 2026-12-25
 
 ## What it is
 
@@ -29,7 +29,7 @@ start/stop/restart the same processes and read the same logs, instead of shellin
 
 - One-click control: start, stop and restart any dev server; live status, CPU, memory and
   logs, no shell required.
-- MCP-native: ships an MCP server with 43 tools, so AI agents drive the same daemon you
+- MCP-native: ships an MCP server with 45 tools, so AI agents drive the same daemon you
   click.
 - One panel per project: a `.devwebui` file groups every process under one collapsible
   header, remembered on restart.
@@ -80,7 +80,7 @@ share one state:
 }
 ```
 
-43 tools cover projects, processes (start/stop/restart, enable/disable, all), logs, the
+45 tools cover projects, processes (start/stop/restart, enable/disable, all), logs, the
 error log, threshold alerts and the browser tabs of your dev apps. Full list: https://github.com/LunarWerxs/devwebui/blob/main/AI_GUIDE.md
 
 ## Pricing
@@ -115,7 +115,7 @@ starting a server also clears its port (can be turned off in Settings).
 Q: How is DevWebUI different from PM2, hotel, or exo?
 A: All three are process managers for local dev servers. PM2's own web dashboard, PM2 Plus,
 is a paid add-on (from ~$39/month) over its free CLI. hotel and exo are free, browser-based
-process managers. DevWebUI is free for noncommercial use and adds an MCP server with 43 tools for AI
+process managers. DevWebUI is free for noncommercial use and adds an MCP server with 45 tools for AI
 agents.
 
 ## Limitations

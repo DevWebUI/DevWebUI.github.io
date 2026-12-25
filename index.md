@@ -2,7 +2,7 @@
 
 > GUI + MCP control plane for your local dev servers. Humans click, agents automate the same daemon.
 
-Last updated: 2026-12-23. Current version: 1.3.0. Publisher: LunarWerx Studios (LunarWerx LLC).
+Last updated: 2026-12-25. Current version: 1.4.0. Publisher: LunarWerx Studios (LunarWerx LLC).
 Canonical URL: https://devwebui.lunarwerx.com/
 Pricing (machine-readable): https://devwebui.lunarwerx.com/pricing.md
 Downloads: https://github.com/LunarWerxs/DevWebUI/releases/latest
@@ -14,7 +14,7 @@ DevWebUI is a free GUI and MCP control plane that runs every local dev server in
 ## Key capabilities
 
 - One-click control: start, stop, and restart any dev server with live status, CPU, memory, and streamed logs.
-- MCP-native: ships a zero-dependency MCP server with 43 tools driving the same daemon as the GUI.
+- MCP-native: ships a zero-dependency MCP server with 45 tools driving the same daemon as the GUI.
 - One panel per project: `.devwebui` files group every process under one collapsible header, remembered on restart.
 - Port-conflict rescue: detects clashes on a port, names the process holding it and frees it; by default it also clears a server's port before starting it.
 - Persistent de-duplicated error log: survives restarts and crashes, readable in the pane and by agents over MCP.
@@ -24,7 +24,7 @@ DevWebUI is a free GUI and MCP control plane that runs every local dev server in
 
 | Tool | Local GUI | MCP server | Port-conflict rescue | Pricing |
 | --- | --- | --- | --- | --- |
-| DevWebUI | Bundled web pane + Windows tray | 43 MCP tools (same daemon) | Names the holder and frees it; clears the port on start (can be off) | Free personal (PolyForm Noncommercial); commercial quote |
+| DevWebUI | Bundled web pane + Windows tray | 45 MCP tools (same daemon) | Names the holder and frees it; clears the port on start (can be off) | Free personal (PolyForm Noncommercial); commercial quote |
 | PM2 / PM2 Plus | None; PM2 Plus is a hosted, paid dashboard | Not built in | No | Free CLI; PM2 Plus from ~$39/mo |
 | hotel | Browser UI (`.localhost`) | Not built in | Gives each app a random port | Free (last release 2023) |
 | exo | Browser UI (Procfile / Compose) | Not built in | No | Free (last release 2021) |

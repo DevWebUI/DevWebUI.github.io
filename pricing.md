@@ -16,7 +16,7 @@ account_required: false
 cloud_required: false
 open_source: false
 source_available: false
-version: 1.3.0
+version: 1.4.0
 ```
 
 ## Summary
@@ -33,7 +33,7 @@ entirely on your own machine.
 
 - The full GUI: one-click start/stop/restart, live status, CPU, memory and log view for every
   process it manages.
-- The full MCP server (43 tools) for AI agents to drive the same daemon.
+- The full MCP server (45 tools) for AI agents to drive the same daemon.
 - The CLI and the Windows tray app.
 
 ## Optional extras (both free)
