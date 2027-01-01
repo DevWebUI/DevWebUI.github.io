@@ -2,7 +2,7 @@
 
 > GUI + MCP control plane for your local dev servers. Humans click, agents automate the same daemon.
 
-Last updated: 2026-12-25. Current version: 1.4.0. Publisher: LunarWerx Studios (LunarWerx LLC).
+Last updated: 2027-01-01. Current version: 1.4.1 for Windows and Linux, 1.4.0 for macOS. Publisher: LunarWerx Studios (LunarWerx LLC).
 Canonical URL: https://devwebui.lunarwerx.com/
 Pricing (machine-readable): https://devwebui.lunarwerx.com/pricing.md
 Downloads: https://github.com/LunarWerxs/DevWebUI/releases/latest

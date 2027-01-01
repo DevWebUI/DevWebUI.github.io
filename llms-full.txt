@@ -8,8 +8,8 @@ Home: https://devwebui.lunarwerx.com/
 Downloads: https://github.com/LunarWerxs/DevWebUI/releases/latest
 Issues and changelog: https://github.com/LunarWerxs/DevWebUI
 License: PolyForm Noncommercial 1.0.0 (free for noncommercial use; commercial licence on request)
-Current version: 1.4.0
-Last updated: 2026-12-25
+Current version: 1.4.1 for Windows and Linux, 1.4.0 for macOS
+Last updated: 2027-01-01
 
 ## What it is
 

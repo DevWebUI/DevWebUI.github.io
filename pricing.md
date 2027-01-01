@@ -16,7 +16,7 @@ account_required: false
 cloud_required: false
 open_source: false
 source_available: false
-version: 1.4.0
+version: 1.4.1
 ```
 
 ## Summary
