@@ -24,6 +24,7 @@ def test_em_dash_failure_message_says_page_source(tmp_path: Path):
         ["node", str(tmp_path / "scripts" / "copy-budget.mjs")],
         capture_output=True,
         text=True,
+        check=False,
     )
 
     assert result.returncode == 1, result.stdout + result.stderr

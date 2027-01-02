@@ -23,6 +23,7 @@ def test_hidden_div_with_nested_div_drops_all_of_its_copy(tmp_path: Path):
         ["node", str(tmp_path / "scripts" / "copy-budget.mjs")],
         capture_output=True,
         text=True,
+        check=False,
     )
 
     assert result.returncode == 0, result.stdout + result.stderr
